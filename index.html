@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fffaf1">
+  <meta name="description" content="静静兔的 AI 产品和交互设计作品集，记录从日常灵感到可用产品的过程。">
+  <title>静静兔 · Jingjing</title>
+  <link rel="icon" href="assets/icons/bunny.svg">
+  <link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/avatar.png" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site-data.js"></script>
+  <script defer src="main.js"></script>
+  <script defer src="water.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="spark" viewBox="0 0 32 32"><path d="M16 0v32M0 16h32M4.69 4.69l22.62 22.62M4.69 27.31 27.31 4.69" stroke-width="4.5"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="#home" aria-label="返回首页"><img src="assets/icons/bunny.svg" alt=""><span data-display></span></a>
+    <nav aria-label="站点导航">
+      <a href="#home" aria-current="location">首页</a>
+      <a href="#work">项目</a>
+      <a href="#about">关于我</a>
+    </nav>
+    <button class="pill contact" type="button">联系我 <svg><use href="#diagonal"/></svg></button>
+  </header>
+  <main>
+    <section id="home" aria-label="个人主页">
+      <div class="portrait">
+        <img id="avatar" src="assets/avatar.png" alt="托着脸颊微笑的黑白漫画头像，旁边有一颗红心" fetchpriority="high">
+        <svg class="doodle rays" viewBox="0 0 90 80" aria-hidden="true">
+          <path d="M8 45 Q11 26 12 9 M30 49 Q42 27 54 17 M45 66 Q64 54 81 51"/>
+        </svg>
+        <svg class="doodle stars" viewBox="0 0 82 94" aria-hidden="true">
+          <path d="M34 4Q33 31 60 37Q34 40 29 71Q28 45 4 38Q29 32 34 4Z"/>
+          <path d="M68 57Q67 70 80 75Q66 76 63 92Q62 78 51 74Q63 72 68 57Z"/>
+        </svg>
+        <svg class="doodle little-star" viewBox="0 0 42 48" aria-hidden="true">
+          <path d="M18 3Q23 21 39 19Q22 26 24 45Q19 26 3 28Q20 22 18 3Z"/>
+        </svg>
+        <svg class="doodle curl" viewBox="0 0 172 95" aria-hidden="true">
+          <path pathLength="1" d="M4 69C61 111 96 50 72 47C46 44 62 124 155 10M124 18Q144 15 157 6Q158 24 164 36"/>
+        </svg>
+      </div>
+      <div class="intro">
+        <p class="hello"><svg><use href="#spark"/></svg>Hi，我是<span data-name></span></p>
+        <h1><span data-display></span><span class="period">.</span></h1>
+        <p class="roles"></p>
+        <div class="socials" aria-label="社交主页"></div>
+      </div>
+      <div class="base">
+        <a href="#work" aria-label="浏览项目" class="explore"><span class="circle"><svg><use href="#arrow"/></svg></span><span>Scroll to explore</span></a>
+      </div>
+    </section>
+    <section id="work" aria-labelledby="work-title">
+      <div class="section-in">
+        <p class="eyebrow"><svg><use href="#spark"/></svg> 项目精选</p>
+        <h2 id="work-title">Selected <em>Work</em></h2>
+      </div>
+      <div class="gallery" role="region" aria-label="项目画廊，可左右拖动或使用方向键">
+        <canvas id="water" aria-hidden="true"></canvas>
+        <div class="deck"></div>
+      </div>
+      <div class="caption">
+        <button class="prev circle" aria-label="上一个项目"><svg><use href="#arrow"/></svg></button>
+        <div aria-live="polite" aria-atomic="true">
+          <button class="project-title"><span></span><svg><use href="#diagonal"/></svg></button>
+          <p class="meta"></p>
+        </div>
+        <button class="next circle" aria-label="下一个项目"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <div class="pages"></div>
+      <a class="all-projects" target="_blank" rel="noopener">全部 GitHub 项目 <svg><use href="#diagonal"/></svg></a>
+    </section>
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-in">
+        <p class="eyebrow"><svg><use href="#spark"/></svg> 关于我</p>
+        <h2 id="about-title">About <em>Me</em></h2>
+      </div>
+      <div class="about-detail">
+        <h3>这里是<span data-studio></span></h3>
+        <p class="bio"></p>
+        <div class="socials"></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> <span data-display></span></span><a href="#home">回到顶部 <svg><use href="#arrow"/></svg></a></footer>
+  <dialog aria-labelledby="dialog-title">
+    <button class="close circle" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <div class="dialog-content"></div>
+  </dialog>
+</body>
+</html>
