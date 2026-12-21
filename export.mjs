@@ -23,7 +23,7 @@ await import('./site-data.js')
 const resources = Object.fromEntries(
   [
     ...window.profile.projects.flatMap((item) => [item.image, item.cover, item.toy].filter(Boolean)),
-    ...['portrait', 'mail', ...window.profile.projects.map((item) => item.model).filter(Boolean)].map(
+    ...['mail', ...window.profile.projects.map((item) => item.model).filter(Boolean)].map(
       (id) => 'assets/models/' + id + '.glb',
     ),
     'assets/avatar.png',

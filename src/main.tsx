@@ -165,7 +165,7 @@ type Slide = {
   flat?: boolean
 }
 const intro: Slide = {
-  model: 'portrait',
+  model: '',
   name: data.name,
   title: data.displayName,
   image: 'assets/toys/portrait.webp',

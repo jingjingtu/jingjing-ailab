@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { Box, Image as ImageIcon, RotateCcw } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 
 const modelURL = (name: string) => 'assets/models/' + name + '.glb'
 const limit = (v: number) => Math.min(1, Math.max(0, v))
@@ -297,14 +297,7 @@ export function Viewer({ id, ids, poster, label, action, visit, dir, reduced }: 
   const canvas = useRef<HTMLCanvasElement>(null)
   const stage = useRef<ReturnType<typeof createStage> | null>(null)
   const [rendered, setReady] = useState(false)
-  const [available, setAvailable] = useState(false)
-  const [showModel, setShowModel] = useState(false)
-  const isPortrait = id === 'portrait'
-  const model = isPortrait && !showModel ? '' : id
-  const ready = rendered && !!model
-  useEffect(() => {
-    if (!isPortrait) setShowModel(false)
-  }, [isPortrait])
+  const ready = rendered && !!id
   const [changed, setChanged] = useState(false)
   const drag = useRef<{ id: number; x: number; y: number; time: number; moved: boolean } | null>(null)
   const preventClick = useRef(false)
@@ -319,8 +312,7 @@ export function Viewer({ id, ids, poster, label, action, visit, dir, reduced }: 
       return
     }
     stage.current = engine
-    setAvailable(true)
-    const timer = setTimeout(() => engine.warm(ids.filter((key) => key !== 'portrait')), 850)
+    const timer = setTimeout(() => engine.warm(ids), 850)
     const lost = (e: Event) => {
       e.preventDefault()
       setReady(false)
@@ -339,16 +331,17 @@ export function Viewer({ id, ids, poster, label, action, visit, dir, reduced }: 
     }
   }, [])
   useEffect(() => {
-    stage.current?.show(model, dir, reduced)
-  }, [model, dir, reduced])
+    stage.current?.show(id, dir, reduced)
+  }, [id, dir, reduced])
   const finish = (e: React.PointerEvent<HTMLButtonElement>) => {
     const state = drag.current
     if (!state || e.pointerId !== state.id) return
-    stage.current?.end(!state.moved || e.timeStamp - state.time > 65 || e.type === 'pointercancel')
+    if (ready)
+      stage.current?.end(!state.moved || e.timeStamp - state.time > 65 || e.type === 'pointercancel')
     drag.current = null
   }
   return (
-    <div className={'viewer' + (ready ? ' live' : '')} data-model={model || 'poster'}>
+    <div className={'viewer' + (ready ? ' live' : '')} data-model={id || 'poster'}>
       <button
         className="model"
         title={ready ? '拖动旋转 · 点击' + action : action}
@@ -359,10 +352,9 @@ export function Viewer({ id, ids, poster, label, action, visit, dir, reduced }: 
         onPointerDown={(e) => {
           if (!e.isPrimary || e.button !== 0) return
           preventClick.current = false
-          if (!ready) return
           e.currentTarget.setPointerCapture(e.pointerId)
           drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, time: e.timeStamp, moved: false }
-          stage.current?.begin()
+          if (ready) stage.current?.begin()
         }}
         onPointerMove={(e) => {
           const d = drag.current
@@ -371,7 +363,7 @@ export function Viewer({ id, ids, poster, label, action, visit, dir, reduced }: 
             dy = e.clientY - d.y
           if (!d.moved && Math.hypot(dx, dy) < 4) return
           d.moved = preventClick.current = true
-          stage.current?.drag(dx, dy, e.timeStamp - d.time)
+          if (ready) stage.current?.drag(dx, dy, e.timeStamp - d.time)
           d.x = e.clientX
           d.y = e.clientY
           d.time = e.timeStamp
@@ -400,27 +392,6 @@ export function Viewer({ id, ids, poster, label, action, visit, dir, reduced }: 
         {!ready && <img className="poster" src={poster} alt={label} />}
         <canvas ref={canvas} aria-hidden="true" />
       </button>
-      {isPortrait && available && (
-        <button
-          className="portrait-mode"
-          type="button"
-          onClick={() => setShowModel((on) => !on)}
-          aria-label={showModel ? '返回原图' : '查看可旋转的 3D 公仔'}
-          aria-pressed={showModel}
-        >
-          {showModel ? (
-            <>
-              <ImageIcon size={14} />
-              原图
-            </>
-          ) : (
-            <>
-              <Box size={14} />
-              3D
-            </>
-          )}
-        </button>
-      )}
       {changed && ready && (
         <button
           className="restore"

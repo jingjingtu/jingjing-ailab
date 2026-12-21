@@ -1327,44 +1327,13 @@ dialog article {
   }
 }
 
-.portrait-mode {
-  position: absolute;
-  right: -4%;
-  bottom: 4%;
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.79);
-  font-size: 12px;
-  font-weight: 650;
-  padding: 7px 11px;
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  color: #514f4a;
-  box-shadow: 0 1px 6px #372d230a;
-  transition: background 0.22s;
-}
-.portrait-mode:hover {
-  background: white;
-}
 .viewer[data-model='poster'] .poster {
   animation:
     float 6s ease-in-out infinite,
     arrive 0.45s cubic-bezier(0.2, 0.8, 0.22, 1);
 }
 @media (max-width: 600px) {
-  .portrait-mode {
-    right: 0;
-    bottom: 0;
-    font-size: 11px;
-    padding: 6px 9px;
-  }
   .viewer[data-model='poster'] .poster {
     filter: drop-shadow(0 8px 10px #51372a0d);
-  }
-}
-@media (max-height: 470px) and (orientation: landscape) {
-  .portrait-mode {
-    right: -24%;
-    bottom: 1%;
   }
 }

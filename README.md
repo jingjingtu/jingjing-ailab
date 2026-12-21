@@ -6,7 +6,7 @@
 
 ## 浏览
 
-首屏和对应缩略图默认显示兔耳红耳机原图。点「3D」可切换到旋转公仔，点「原图」回到插画。鼠标或单指在公仔和物件上拖动可以全角度旋转，松开后短暂滑行，点「复位」恢复正面。在模型外上下滑动可以正常滚动页面。使用缩略图或两侧箭头切换项目。键盘焦点在模型上时，方向键旋转，Home 或 R 复位。焦点离开模型后，左右键切换项目。点击公仔进入「关于我」。点击项目主图或「查看项目」打开详情，信封打开联系面板。按 Esc 或点击面板外部关闭。页面支持原生滚动及系统的减少动态效果设置。
+首屏和缩略图固定使用兔耳红耳机原图。其余六个物件支持鼠标或单指拖动旋转，松开后短暂滑行，点「复位」恢复正面。在模型外上下滑动可以正常滚动页面。使用缩略图或两侧箭头切换项目。键盘焦点在模型上时，方向键旋转，Home 或 R 复位。焦点离开模型后，左右键切换项目。点击头像进入「关于我」。点击项目主图或「查看项目」打开详情，信封打开联系面板。按 Esc 或点击面板外部关闭。页面支持原生滚动及系统的减少动态效果设置。
 
 ## 更新内容
 
@@ -16,11 +16,11 @@
 - github、xiaohongshu、douyin 使用公开个人主页地址。抖音应保留公开地址，避免使用 /user/self。email 可选。
 - 在 projects 里复制一组对象并修改字段即可新增项目。title 是全名，logo 是缩略图短名，backdrop 是可选的大字标题，type 的第一部分是首屏标签。year 是年份，description 是介绍，url 和 source 分别对应体验地址与源码。
 - image 放项目预览图，cover 放横向概念封面，model 对应 assets/models 内同名 GLB 文件（省略扩展名），toy 放缩略图和兼容预览，color 配置缩略图与卡片色。缺少 toy 时会回退至 cover 或 image。首屏默认选中原图，项目顺序跟随数组。使用相对于 index.html 的资源路径。
-- 原始漫画头像保存在 assets/avatar.png。公仔和物件位于 assets/toys。社交图标来自 Simple Icons，DM Sans 的许可在 assets/fonts。
+- 原始漫画头像保存在 assets/avatar.png。展示图位于 assets/toys。社交图标来自 Simple Icons，DM Sans 的许可在 assets/fonts。
 
 ## 三维模型
 
-七个可独立使用的 GLB 文件在 assets/models。建模源文件在 modeling，查看器在 src/Viewer.tsx。安装依赖后运行 npm run models 可重新生成全部模型，或运行 npm run models -- portrait 只生成头像。物件模型变更后也请同步更新 assets/toys 的展示图，保留默认头像 portrait.webp并重新导出离线版。
+六个可独立使用的 GLB 文件在 assets/models。建模源文件在 modeling，查看器在 src/Viewer.tsx。安装依赖后运行 npm run models 可重新生成全部模型，或运行 npm run models -- fridge 只生成冰箱。物件模型变更后也请同步更新 assets/toys 的展示图，保留默认头像 portrait.webp，并重新导出离线版。
 
 ## 预览和导出
 

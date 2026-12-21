@@ -6,7 +6,6 @@ import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fridge, fox, lens, drawer, camera, mail } from './objects.mjs'
-import { portrait } from './portrait.mjs'
 
 // Binary GLTFExporter uses the FileReader interface in both the browser and Node.
 globalThis.FileReader = class {
@@ -163,7 +162,6 @@ for (const [name, make] of Object.entries({
   qifu: drawer,
   still: camera,
   mail,
-  portrait,
 })) {
   if (process.argv.length <= 2 || process.argv.slice(2).includes(name)) await bake(name, make())
 }
