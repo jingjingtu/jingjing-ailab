@@ -9,13 +9,18 @@ window.profile = {
   xiaohongshu: 'https://www.xiaohongshu.com/user/profile/5a2f4e544eacab266541e219',
   douyin: 'https://www.douyin.com/user/MS4wLjABAAAAKDZwoLqj-v9rdU1U-NyzV5kBXTeiQWGo--y9o-PZ1Og',
   email: '',
-  // 复制一个项目对象，换掉文字、图片和链接，就能加新项目。第一个项目默认居中。
+  // 复制一个项目对象，换掉文字、图片和链接，就能加新项目。toy 是可选的透明主图，color 是对应底色。
   projects: [
     {
       title: '鲜有数',
       type: '生活工具 · 3D 交互',
       year: '2026',
       image: 'assets/projects/fresh-fridge-3d.jpg',
+      cover: 'assets/scene/fridge.jpg',
+      toy: 'assets/toys/fridge.webp',
+      model: 'fridge',
+      color: '#8bd7be',
+      logo: '鲜有数',
       description:
         '打开一台复古冰箱，看看家里还有什么。用照片、语音或一张小票录入食材，再按剩余保鲜时间决定先吃什么。',
       url: 'https://jingjingtu.github.io/fresh-fridge-3d/',
@@ -26,6 +31,11 @@ window.profile = {
       type: 'AI 科普 · 阅读体验',
       year: '2026',
       image: 'assets/projects/ai-fables.jpg',
+      cover: 'assets/scene/fable.jpg',
+      toy: 'assets/toys/fable.webp',
+      model: 'fable',
+      color: '#ff994e',
+      logo: 'OneFable',
       description:
         '每天用一则寓言讲清一个 AI 概念。先读故事、猜答案，再看故事里的角色和情节分别对应什么技术原理。',
       url: 'https://jingjingtu.github.io/ai-fables/',
@@ -36,6 +46,11 @@ window.profile = {
       type: 'AI 评测 · 产品原型',
       year: '2026',
       image: 'assets/projects/evallens.jpg',
+      cover: 'assets/scene/evallens.jpg',
+      toy: 'assets/toys/evallens.webp',
+      model: 'evallens',
+      color: '#83c4fa',
+      logo: 'EvalLens',
       description:
         '如果要发布一款 AI 办公助手，怎样判断它是否准备好了？用模拟数据体验从需求拆解、评测集设计到答卷复核与上线评审的全过程。',
       url: 'https://jingjingtu.github.io/evallens/',
@@ -46,6 +61,12 @@ window.profile = {
       type: 'Figma · 设计工具',
       year: '2026',
       image: 'assets/projects/qifu.jpg',
+      cover: 'assets/scene/qifu.jpg',
+      toy: 'assets/toys/qifu.webp',
+      model: 'qifu',
+      color: '#b195ee',
+      logo: 'Qifu',
+      backdrop: 'Qifu Form',
       description:
         '从字段清单、截图或线框出发，调用设计系统里的组件，在 Figma 中生成可编辑的抽屉表单。也可以同时生成多个平台的版本，方便对比。',
       source: 'https://github.com/jingjingtu/qifu-drawer-form',
@@ -55,6 +76,11 @@ window.profile = {
       type: '生成式 AI · 影像工具',
       year: '2026',
       image: 'assets/projects/still.jpg',
+      cover: 'assets/scene/still.jpg',
+      toy: 'assets/toys/still.webp',
+      model: 'still',
+      color: '#ffce51',
+      logo: 'STILL',
       description:
         '上传一张商品照片，用对话描述想要的画面。基于 Dify Chatflow 的工作室把图片压缩、生成进度和成片下载放进同一个对话界面。',
       source: 'https://github.com/jingjingtu/still-product-studio',

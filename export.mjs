@@ -1,11 +1,10 @@
-// Run with node export.mjs to create an offline copy, without a bundler.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
-
 const text = (path) => readFileSync(path, 'utf8')
 const mime = {
+  '.glb': 'model/gltf-binary',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.webp': 'image/webp',
@@ -21,41 +20,33 @@ function embed(path) {
 }
 globalThis.window = {}
 await import('./site-data.js')
-const profile = window.profile
 const resources = Object.fromEntries(
   [
-    ...profile.projects.map((item) => item.image),
-    'assets/icons/github.svg',
-    'assets/icons/tiktok.svg',
-    'assets/icons/xiaohongshu.svg',
+    ...window.profile.projects.flatMap((item) => [item.image, item.cover, item.toy].filter(Boolean)),
+    ...['portrait', 'mail', ...window.profile.projects.map((item) => item.model).filter(Boolean)].map(
+      (id) => 'assets/models/' + id + '.glb',
+    ),
+    'assets/avatar.png',
+    'assets/toys/portrait.webp',
+    'assets/toys/mail.webp',
+    ...['github', 'tiktok', 'xiaohongshu', 'bunny'].map((name) => 'assets/icons/' + name + '.svg'),
   ].map((path) => [path, embed(path)]),
 )
 const css = text('style.css').replace(/url\((assets\/[^)]+)\)/g, (_, path) => 'url(' + embed(path) + ')')
-const scripts = ['site-data.js', 'main.js', 'water.js'].map((path) => {
-  let source = text(path)
-  if (path === 'main.js')
-    source = source.replace('image.src = url', 'image.src = offlineAssets[url] || url')
-  return source
-})
-const licenses = ['Newsreader', 'Caveat']
-  .map((name) => text('assets/fonts/' + name + '-LICENSE.txt'))
-  .join('\n')
+const script = (content) => '<script>' + content.replace(/<\/script/gi, '<\\/script') + '</script>'
 const html = text('index.html')
   .replace(/  <link rel="preload".*\n/g, '')
   .replace(/  <script defer.*\n/g, '')
-  .replace(/(href|src)="(assets\/[^"]+)"/g, (_, attr, path) => attr + '="' + embed(path) + '"')
-  .replace('<link rel="stylesheet" href="style.css">', () => '<style>' + css + '</style>')
+  .replace('assets/icons/bunny.svg', embed('assets/icons/bunny.svg'))
+  .replace(/<link rel="stylesheet" href="style\.css(?:\?[^"]*)?">/, () => '<style>' + css + '</style>')
   .replace(
     '</body>',
     () =>
-      '<script>const offlineAssets=' +
-      JSON.stringify(resources) +
-      '</script>\n' +
-      scripts
-        .map((code) => '<script>' + code.replace(/<\/script/gi, '<\\/script') + '</script>')
-        .join('\n') +
+      script('window.offlineAssets=' + JSON.stringify(resources)) +
+      script(text('site-data.js')) +
+      script(text('main.js')) +
       '\n<!--\n' +
-      licenses +
+      text('assets/fonts/DMSans-LICENSE.txt') +
       '\n-->\n</body>',
   )
 writeFileSync('静静兔AILab.html', html)

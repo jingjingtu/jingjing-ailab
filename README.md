@@ -1,39 +1,46 @@
-# 静静兔AILab 个人网站
+# 静静兔 AILab 个人网站
 
 [访问个人网站](https://jingjingtu.github.io/jingjing-ailab/) · [手绘版 v1.0.0](https://github.com/jingjingtu/jingjing-ailab/tree/v1.0.0)
 
-运行 `node export.mjs` 后，双击生成的 **静静兔AILab.html** 可以打开离线版，图片、字体、样式和交互都在里面。访问社交平台或外部项目需要联网。
+运行 `node export.mjs` 后双击生成的 **静静兔AILab.html** 可以离线浏览。
+
+## 浏览
+
+首屏和对应缩略图默认显示兔耳红耳机原图。点「3D」可切换到旋转公仔，点「原图」回到插画。鼠标或单指在公仔和物件上拖动可以全角度旋转，松开后短暂滑行，点「复位」恢复正面。在模型外上下滑动可以正常滚动页面。使用缩略图或两侧箭头切换项目。键盘焦点在模型上时，方向键旋转，Home 或 R 复位。焦点离开模型后，左右键切换项目。点击公仔进入「关于我」。点击项目主图或「查看项目」打开详情，信封打开联系面板。按 Esc 或点击面板外部关闭。页面支持原生滚动及系统的减少动态效果设置。
 
 ## 更新内容
 
-用文本编辑器打开 `site-data.js`。修改后保存，刷新本地预览即可看到变化。
+编辑 site-data.js 后刷新本地预览。独立离线版需重新导出。
 
-- `name` 是问候语里的昵称，`displayName` 是大标题和手写签名，`studio` 是个人品牌名。
-- `roles` 与 `bio` 控制职业与简介。可选的 `email` 只在填好后显示。
-- `github`、`xiaohongshu`、`douyin` 使用公开个人主页地址。不要使用抖音的 `/user/self`。
-- `projects` 是手工维护的精选列表。新增时复制其中一组大括号，改好字段，保留组与组之间的逗号。第一组默认居中。`url` 是演示地址，`source` 是源码地址，缺少的字段可省略。所有仓库可从「全部 GitHub 项目」查看。
-- 项目封面放在 `assets/projects/`，建议 3∶2 的横图。首屏直接展示透明头像 `assets/avatar.png`，周围的手绘装饰用 CSS 控制。
+- name、studio、displayName、roles、bio 控制昵称、署名、英文名、角色和简介。
+- github、xiaohongshu、douyin 使用公开个人主页地址。抖音应保留公开地址，避免使用 /user/self。email 可选。
+- 在 projects 里复制一组对象并修改字段即可新增项目。title 是全名，logo 是缩略图短名，backdrop 是可选的大字标题，type 的第一部分是首屏标签。year 是年份，description 是介绍，url 和 source 分别对应体验地址与源码。
+- image 放项目预览图，cover 放横向概念封面，model 对应 assets/models 内同名 GLB 文件（省略扩展名），toy 放缩略图和兼容预览，color 配置缩略图与卡片色。缺少 toy 时会回退至 cover 或 image。首屏默认选中原图，项目顺序跟随数组。使用相对于 index.html 的资源路径。
+- 原始漫画头像保存在 assets/avatar.png。公仔和物件位于 assets/toys。社交图标来自 Simple Icons，DM Sans 的许可在 assets/fonts。
 
-## 在本机预览源文件
+## 三维模型
 
-在这个文件夹里打开终端，运行下方命令，再访问 [本机预览](http://127.0.0.1:4173/)。
+七个可独立使用的 GLB 文件在 assets/models。建模源文件在 modeling，查看器在 src/Viewer.tsx。安装依赖后运行 npm run models 可重新生成全部模型，或运行 npm run models -- portrait 只生成头像。物件模型变更后也请同步更新 assets/toys 的展示图，保留默认头像 portrait.webp并重新导出离线版。
 
-```sh
-python3 -m http.server 4173 --bind 127.0.0.1
-```
+## 预览和导出
 
-也可以直接双击 index.html 预览，需保留旁边的脚本、样式和 assets 文件夹。
-
-## 重新导出离线版
-
-改动源文件后运行以下命令，需要安装 Node.js，无需安装第三方依赖。它会更新同名的单文件版。
+仅改文字、图片或 CSS 时，在项目目录运行以下命令即可重新导出单文件版。需要 Node.js。
 
 ```sh
 node export.mjs
 ```
 
-静态托管仅需 index.html、style.css、site-data.js、main.js、water.js 与 assets 文件夹。请勿将整个工作目录直接上传。本站没有表单后台、访客统计或外部字体请求。
+React 和 TypeScript 源码位于 src/main.tsx。修改后运行以下命令，生成 main.js 和单文件版。首次安装依赖用 npm ci。
 
-## 素材
+```sh
+npm ci
+npm run build
+```
 
-头像来自本人提供的透明 PNG。项目预览来自 [jingjingtu 的公开项目](https://github.com/jingjingtu)。社交标志来自 Simple Icons。Newsreader 与 Caveat 的许可文件保存在 assets/fonts 下。
+请用独立离线版，或在目录里启动以下服务，访问 [本机预览](http://127.0.0.1:4173/)。
+
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+直接双击 index.html 或设备不支持 WebGL 2 时会使用静态预览图。开发时也可以运行 npm run dev 在 4174 端口预览，完成后用 npm run build 恢复生产包。静态托管只需要 index.html、style.css、site-data.js、main.js 和 assets 目录。

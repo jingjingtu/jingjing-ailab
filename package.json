@@ -1,0 +1,25 @@
+{
+  "name": "jingjing-ailab",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && esbuild src/main.tsx --bundle --minify --outfile=main.js && node export.mjs",
+    "dev": "esbuild src/main.tsx --bundle --outfile=main.js --servedir=. --serve=127.0.0.1:4174",
+    "models": "node modeling/build.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.180.0",
+    "esbuild": "^0.25.0",
+    "gltfpack": "^1.3.0",
+    "typescript": "^5.9.3"
+  }
+}
