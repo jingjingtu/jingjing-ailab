@@ -22,7 +22,9 @@ globalThis.window = {}
 await import('./site-data.js')
 const resources = Object.fromEntries(
   [
-    ...window.profile.projects.flatMap((item) => [item.image, item.cover, item.toy].filter(Boolean)),
+    ...window.profile.projects.flatMap((item) =>
+      [item.image, item.cover, item.toy].filter(Boolean),
+    ),
     ...['mail', ...window.profile.projects.map((item) => item.model).filter(Boolean)].map(
       (id) => 'assets/models/' + id + '.glb',
     ),
@@ -32,13 +34,19 @@ const resources = Object.fromEntries(
     ...['github', 'tiktok', 'xiaohongshu', 'bunny'].map((name) => 'assets/icons/' + name + '.svg'),
   ].map((path) => [path, embed(path)]),
 )
-const css = text('style.css').replace(/url\((assets\/[^)]+)\)/g, (_, path) => 'url(' + embed(path) + ')')
+const css = text('style.css').replace(
+  /url\((assets\/[^)]+)\)/g,
+  (_, path) => 'url(' + embed(path) + ')',
+)
 const script = (content) => '<script>' + content.replace(/<\/script/gi, '<\\/script') + '</script>'
-const html = text('index.html')
+const studio = text('studio.html')
   .replace(/  <link rel="preload".*\n/g, '')
   .replace(/  <script defer.*\n/g, '')
   .replace('assets/icons/bunny.svg', embed('assets/icons/bunny.svg'))
-  .replace(/<link rel="stylesheet" href="style\.css(?:\?[^"]*)?">/, () => '<style>' + css + '</style>')
+  .replace(
+    /<link rel="stylesheet" href="style\.css(?:\?[^"]*)?">/,
+    () => '<style>' + css + '</style>',
+  )
   .replace(
     '</body>',
     () =>
@@ -49,4 +57,26 @@ const html = text('index.html')
       text('assets/fonts/DMSans-LICENSE.txt') +
       '\n-->\n</body>',
   )
-writeFileSync('静静兔AILab.html', html)
+
+// Keep the comic homepage and the existing 3D gallery in one portable file.
+const homeStyle = text('home.css').replace(
+  /url\(['"]?(assets\/[^'")]+)['"]?\)/g,
+  (_, path) => 'url(' + embed(path) + ')',
+)
+const home = text('index.html')
+  .replace(/<link\s+rel="preload"[^>]*>/g, '')
+  .replace(/<script defer src="home.js[^"]*"><\/script>/, '')
+  .replace(/<link rel="stylesheet" href="home\.css[^"]*"\s*\/?>/, () => '<style>' + homeStyle + '</style>')
+  .replace(/(src|href)="(assets\/[^"]+)"/g, (_, attr, path) => attr + '="' + embed(path) + '"')
+  .replace(
+    '</body>',
+    () =>
+      script(text('home.js')) +
+      script(
+        `document.querySelector('a[href="studio.html"]').href=URL.createObjectURL(new Blob([${JSON.stringify(studio)}],{type:'text/html;charset=UTF-8'}))`,
+      ) +
+      '\n<!--\n' +
+      text('assets/fonts/Caveat-LICENSE.txt') +
+      '\n-->\n</body>',
+  )
+writeFileSync('静静兔AILab.html', home)
