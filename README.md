@@ -44,3 +44,5 @@ python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
 直接双击 index.html 或设备不支持 WebGL 2 时会使用静态预览图。开发时也可以运行 npm run dev 在 4174 端口预览，完成后用 npm run build 恢复生产包。静态托管只需要 index.html、style.css、site-data.js、main.js 和 assets 目录。
+
+首页用 `principle` 介绍产品判断，`decisions` 里的每项包含项目名、问题、判断依据及原文链接。项目可用 `question` 提出实际取舍，在 `description` 中说明最终选择和原因。

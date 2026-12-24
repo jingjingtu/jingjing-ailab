@@ -16,6 +16,7 @@ type Project = {
   type: string
   year: string
   description: string
+  question?: string
   image: string
   cover?: string
   model?: string
@@ -32,6 +33,8 @@ type Profile = {
   studio: string
   roles: string[]
   bio: string
+  principle: string
+  decisions: { project: string; title: string; reason: string; url: string }[]
   github: string
   xiaohongshu: string
   douyin: string
@@ -143,7 +146,10 @@ function Dialog({ panel, open }: { panel: Panel; open: Open }) {
                   {panel.type} · {panel.year}
                 </small>
                 <h2 id="dialog-title">{panel.title}</h2>
-                <p>{panel.description}</p>
+                <p>
+                  {panel.question && <strong className="question">{panel.question}</strong>}
+                  {panel.description}
+                </p>
                 <ProjectLinks project={panel} />
               </div>
             </>
@@ -336,9 +342,10 @@ function Hero({ open }: { open: Open }) {
       </div>
       <div className="baseline">
         <Socials />
-        <span>
-          © {year} {data.studio}
-        </span>
+        <button className="principle" onClick={visit}>
+          {current === intro ? data.principle : current.panel === 'contact'
+            ? '聊聊你的产品难题' : current.panel?.question || action}
+        </button>
         <a className="scroll" href="#gallery">
           Scroll <ArrowDown size={15} />
         </a>
@@ -422,6 +429,15 @@ function About({ open }: { open: Open }) {
               />
             ))}
       </p>
+      <div className="decisions">
+        {data.decisions.map(({ project, title, reason, url }) => (
+          <a key={url} href={url} {...blank}>
+            <small>{project} <ArrowUpRight size={16} /></small>
+            <strong>{title}</strong>
+            <span>{reason}</span>
+          </a>
+        ))}
+      </div>
       <button className="pill" onClick={() => open('contact')}>
         联系我 <ArrowUpRight />
       </button>
@@ -465,7 +481,10 @@ function Card({
           <div className="toy-block" style={{ background: p.color }}>
             {p.toy && <img loading="lazy" src={asset(p.toy)} alt="" />}
           </div>
-          <p>{p.description}</p>
+          <p>
+            {p.question && <strong className="question">{p.question}</strong>}
+            {p.description}
+          </p>
         </div>
         <button
           className={p.model === 'still' ? 'screenshot camera' : 'screenshot'}
@@ -522,5 +541,5 @@ function App() {
     </MotionConfig>
   )
 }
-document.title = data.studio + ' · ' + data.displayName
+document.title = data.studio + ' · ' + data.roles[0]
 createRoot(document.getElementById('root')!).render(<App />)
