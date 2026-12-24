@@ -1,18 +1,14 @@
 # 静静兔 AILab 个人网站
 
-[访问个人网站](https://jingjingtu.github.io/jingjing-ailab/) · [3D 展台](https://jingjingtu.github.io/jingjing-ailab/studio.html) · [手绘版 v1.0.0](https://github.com/jingjingtu/jingjing-ailab/tree/v1.0.0)
+[访问个人网站](https://jingjingtu.github.io/jingjing-ailab/) · [手绘版 v1.0.0](https://github.com/jingjingtu/jingjing-ailab/tree/v1.0.0)
 
 运行 `node export.mjs` 后双击生成的 **静静兔AILab.html** 可以离线浏览。
 
-## 漫画首页
-
-首页展示产品取舍、精选项目、产品笔记和公众号文章。点击判断案例可以查看依据和回测结果，也可以切换至下一则。首页内容在 `index.html`，样式和动效在 `home.css`，案例详情和交互在 `home.js`。
-
-## 3D 展台
+## 浏览
 
 首屏和缩略图固定使用兔耳红耳机原图。其余六个物件支持鼠标或单指拖动旋转，松开后短暂滑行，点「复位」恢复正面。在模型外上下滑动可以正常滚动页面。使用缩略图或两侧箭头切换项目。键盘焦点在模型上时，方向键旋转，Home 或 R 复位。焦点离开模型后，左右键切换项目。点击头像进入「关于我」。点击项目主图或「查看项目」打开详情，信封打开联系面板。按 Esc 或点击面板外部关闭。页面支持原生滚动及系统的减少动态效果设置。
 
-## 更新 3D 展台
+## 更新内容
 
 编辑 site-data.js 后刷新本地预览。独立离线版需重新导出。
 
@@ -47,6 +43,6 @@ npm run build
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-直接双击 studio.html 或设备不支持 WebGL 2 时会使用静态预览图。开发时也可以运行 npm run dev 在 4174 端口预览，完成后用 npm run build 恢复生产包。静态托管只需要 index.html、home.css、home.js、studio.html、style.css、site-data.js、main.js 和 assets 目录。
+直接双击 index.html 或设备不支持 WebGL 2 时会使用静态预览图。开发时也可以运行 npm run dev 在 4174 端口预览，完成后用 npm run build 恢复生产包。静态托管只需要 index.html、style.css、site-data.js、main.js 和 assets 目录。
 
 首页用 `principle` 介绍产品判断，`decisions` 里的每项包含项目名、问题、判断依据及原文链接。项目可用 `question` 提出实际取舍，在 `description` 中说明最终选择和原因。
